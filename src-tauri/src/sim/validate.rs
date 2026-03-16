@@ -122,6 +122,28 @@ pub fn validate_circuit(request: &SimulationRequest) -> ValidationResponse {
                     }
                 }
             }
+            ComponentKind::VoltageSource | ComponentKind::CurrentSource => {
+                if component.pins.len() < 2 {
+                    issues.push(ValidationIssue {
+                        severity: "error".to_string(),
+                        code: "SOURCE_PIN_COUNT".to_string(),
+                        message: "Voltage/current sources must have at least two pins (positive and negative)."
+                            .to_string(),
+                        path: format!("circuit.components[{index}].pins"),
+                    });
+                }
+
+                if let Some(freq) = component.parameters.iter().find(|p| p.name == "ac_frequency_hz") {
+                    if freq.value <= 0.0 {
+                        issues.push(ValidationIssue {
+                            severity: "error".to_string(),
+                            code: "AC_FREQUENCY_NON_POSITIVE".to_string(),
+                            message: "ac_frequency_hz must be > 0 for AC sine sources.".to_string(),
+                            path: format!("circuit.components[{index}].parameters"),
+                        });
+                    }
+                }
+            }
             _ => {}
         }
     }

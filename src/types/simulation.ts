@@ -100,7 +100,25 @@ export type RoutingOptimizationResponse = {
   notes: string[]
 }
 
-export type IcLayer = "OD" | "POLY" | "CONT" | "M1" | "V1" | "M2"
+export type IcLayer =
+  | "P_SUB"   // P-type bulk substrate (bottom-most layer)
+  | "N_SUB"   // N-well / N-type substrate region
+  | "STI"     // Shallow Trench Isolation – oxide trench isolating active areas
+  | "OD"      // Active / diffusion region (source-drain implants)
+  | "POLY"    // Polysilicon gate (crosses OD to define channel)
+  | "RES"     // Dedicated resistive poly/diffusion for integrated resistors
+  | "CAP"     // Capacitor plate layer (MIM cap, poly-poly cap)
+  | "CONT"    // Contact cut (OD/POLY to first routing layer or LI)
+  | "LI"      // Local interconnect (sky130-specific routing between CONT and M1)
+  | "M1"      // Metal 1 – first routing layer
+  | "V1"      // Via 1 – plug connecting Metal 1 to Metal 2
+  | "M2"      // Metal 2 – second routing layer
+  | "V2"      // Via 2 – plug connecting Metal 2 to Metal 3
+  | "M3"      // Metal 3 – third routing layer
+  | "V3"      // Via 3 – plug connecting Metal 3 to Metal 4
+  | "M4"      // Metal 4 – fourth routing layer
+  | "V4"      // Via 4 – plug connecting Metal 4 to Metal 5
+  | "M5"      // Metal 5 – top metal, thick for power grids / redistribution
 
 export type IcRectShape = {
   id: string
